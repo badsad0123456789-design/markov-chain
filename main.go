@@ -33,7 +33,7 @@ func generateText(chain State, starPrefix string, maxWords, prefixLen int) strin
 
 	words := strings.Split(starPrefix, " ")
 	if len(words) != prefixLen {
-		return fmt.Sprint("Error: prefix length must be &d words", prefixLen)
+		return fmt.Sprintf("Error: prefix length must be %d words", prefixLen)
 	}
 
 	result := make([]string, 0, maxWords)
@@ -79,7 +79,7 @@ func printHelp() {
 	fmt.Println(`Markov Chain text generator.
 	
 Usage:
-  markovchain [-w <N>] [-p <S>] [-1 <N>]
+  markovchain [-w <N>] [-p <S>] [-l <N>]
   markovchain --help
   
 Options:
@@ -108,12 +108,15 @@ func main() {
 	}
 	if *maxWords > 10000 {
 		fmt.Println("Error: number of words cannot exceed 10000")
+		return
 	}
 	if *prefixLen < 1 {
 		fmt.Println("Error: prefix length cannot be negative")
+		return
 	}
 	if *prefixLen > 5 {
 		fmt.Println("Error: prefix length cannot be greater than 5")
+		return
 	}
 
 	words, err := parseInput()
